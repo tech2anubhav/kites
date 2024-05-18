@@ -1,0 +1,184 @@
+@font-face {
+  font-family: "Google Sans Display";
+  src: url("../fonts/GoogleSansDisplay-Bold.woff2") format("woff2"), url("../fonts/GoogleSansDisplay-Bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("../fonts/GoogleSans-Bold.woff2") format("woff2"), url("../fonts/GoogleSans-Bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("../fonts/GoogleSans-Medium.woff2") format("woff2"), url("../fonts/GoogleSans-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Google Sans";
+  src: url("../fonts/GoogleSans-Regular.woff2") format("woff2"), url("../fonts/GoogleSans-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  padding: 0px;
+  font-family: "Google Sans";
+  margin: 0px;
+  overflow-x: hidden;
+  min-height: 100%;
+  position: relative;
+}
+
+body,
+html {
+  min-height: 100%;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+ul,
+ol,
+li,
+a,
+span,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  padding: 0px;
+  margin: 0px;
+  outline: none;
+  text-decoration: none;
+}
+
+.borderR5 {
+  border-radius: 5px;
+}
+
+.borderR10 {
+  border-radius: 10px;
+}
+
+.btn {
+  transition: all 0.5s ease 0s;
+  -moz-transition: all 0.5s ease 0s;
+  -webkit-transition: all 0.5s ease 0s;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+p {
+  line-height: 25px;
+  font-weight: normal;
+}
+
+.home {
+  background: url(../images/home-bg.png) no-repeat;
+  background-size: cover;
+}
+
+.page2 {
+  background: url(../images/slide-2-bg.png) no-repeat;
+  background-size: cover;
+}
+
+.page3 {
+  background: url(../images/slide-3-bg.png) no-repeat;
+  background-size: cover;
+}
+
+.btn:active, .btn:hover, .btn:focus {
+  animation: bounce 0.3s;
+  box-shadow: none;
+}
+
+@keyframes bounce {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  75% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.homeContainer {
+  display: flex;
+  align-items: center;
+  width: 500px;
+  margin: 0 auto;
+  min-height: 100vh;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.servicesSec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3rem;
+}
+@media (max-width: 767px) {
+  .servicesSec {
+    flex-direction: column;
+  }
+}
+.servicesSec .servicesItems {
+  padding: 0 1rem;
+  text-align: center;
+  max-width: 400px;
+}
+.servicesSec .servicesItems img {
+  max-width: 200px;
+}
+.servicesSec .servicesItems h4 {
+  font-weight: bold;
+  color: #3c4043;
+  margin-top: 30px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+.footer img {
+  max-width: 64px;
+}
+.footer .btn {
+  outline: none;
+}/*# sourceMappingURL=style.css.map */
