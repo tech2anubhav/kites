@@ -8,12 +8,14 @@ import Final from "./pages/Filnal";
 
 export default function App() {
   return (
-    <BrowserRouter basename="/kites">
-      <Routes>
-        <Route element={<Home />} path="/" />
-        <Route element={<Selection />} path="/selection" />
-        <Route element={<Final />} path="/final" />
-      </Routes>
-    </BrowserRouter>
+    <>
+      <BrowserRouter basename="/kites">
+        <Routes>
+          <Route element={<Home />} path="/" />
+          <Route element={<Selection />} path="/selection" />
+          <Route element={<Final />} path="/final/:brand" />
+        </Routes>
+      </BrowserRouter>
+    </>
   );
 }

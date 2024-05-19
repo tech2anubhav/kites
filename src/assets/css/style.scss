@@ -145,8 +145,19 @@ p {
 }
 
 .page3 {
-  background: url(../images/slide-3-bg.png) no-repeat;
-  background-size: cover;
+  &.aso {
+    background: url(../images/aso-bg.png) no-repeat;
+  }
+  &.diversify {
+    background: url(../images/diversify-bg.png) no-repeat;
+  }
+  &.innovate {
+    background: url(../images/innovate-bg.png) no-repeat;
+  }
+  &.hypergrow {
+    background: url(../images/hypergrow-bg.png) no-repeat;
+  }
+  background-size: cover !important;
 }
 .btn {
   @extend%transition;
@@ -188,7 +199,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 3rem;
+  margin-top: 10vh;
 
   @media (max-width: 767px) {
     flex-direction: column;

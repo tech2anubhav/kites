@@ -1,11 +1,28 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import HomeButton from "../components/HomeButton";
+import { selectionButtonsFixture } from "../utilities/fixtures";
+import { mouseClick } from "../assets/audio";
 
 export default function Selection() {
   const navigate = useNavigate();
 
-  const goToNext = () => setTimeout(() => navigate("/final"), 500);
+  const audioRef = useRef(null);
+
+  const [selectedBrand, selectBrand] = useState(null);
+
+  const backButton = () => {
+    audioRef.current.play();
+    setTimeout(() => {
+      navigate(-1);
+    }, 500);
+  };
+
+  const goToNext = async (key, brand) => {
+    selectBrand(key);
+    audioRef.current.play();
+    setTimeout(() => navigate(`/final/${brand}`), 500);
+  };
 
   useEffect(() => {
     document.getElementById("body").className = "home page2";
@@ -13,6 +30,7 @@ export default function Selection() {
 
   return (
     <div>
+      <audio id="audio" ref={audioRef} src={mouseClick} />
       <div className="text-center pt-5">
         <img
           src={`${process.env.PUBLIC_URL}/images/connect-with-google.png`}
@@ -23,56 +41,28 @@ export default function Selection() {
 
       <div className="container">
         <div className="servicesSec">
-          <div className="servicesItems">
-            <div className="btn" onClick={goToNext}>
-              <img
-                src={`${process.env.PUBLIC_URL}/images/services-1.png`}
-                alt=""
-              />
-            </div>
-            <h4>
-              <span style={{ color: "#34a853" }}>ASO</span> and Creative
-              Excellence
-            </h4>
-          </div>
-          <div className="servicesItems">
-            <div>
-              <img
-                src={`${process.env.PUBLIC_URL}/images/services-2.png`}
-                alt=""
-              />
-            </div>
-            <h4>
-              <span style={{ color: "#f29900" }}>Diversify</span> with IOS &
-              Exports
-            </h4>
-          </div>
-          <div className="servicesItems">
-            <div>
-              <img
-                src={`${process.env.PUBLIC_URL}/images/services-3.png`}
-                alt=""
-              />
-            </div>
-            <h4>
-              <span style={{ color: "#4285f4" }}>Innovate</span> with Gaming
-            </h4>
-          </div>
-          <div className="servicesItems">
-            <div>
-              <img
-                src={`${process.env.PUBLIC_URL}/images/services-4.png`}
-                alt=""
-              />
-            </div>
-            <h4>
-              <span style={{ color: "#ea4335" }}>Hypergrow</span> with ARO
-            </h4>
-          </div>
+          {selectionButtonsFixture.map(
+            ({ image1, image2, text: { brand, color, txt } }, key) => (
+              <div className="servicesItems" key={key}>
+                <div
+                  className="btn"
+                  onClick={() => goToNext(key, brand.toLocaleLowerCase())}
+                >
+                  <img src={selectedBrand === key ? image2 : image1} alt="" />
+                </div>
+                <h4>
+                  <span style={{ color }}>{brand}</span> {txt}
+                </h4>
+              </div>
+            )
+          )}
         </div>
       </div>
-      <footer className="footer" style={{ justifyContent: "flex-end" }}>
-        <HomeButton />
+      <footer className="footer">
+        <button className="btn" onClick={backButton}>
+          <img src={`${process.env.PUBLIC_URL}/images/Back.png`} alt="" />
+        </button>
+        <HomeButton ref={audioRef} />
       </footer>
     </div>
   );

@@ -1,15 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import HomeButton from "../components/HomeButton";
+import { videoButtonsFixture } from "../utilities/fixtures";
+import { mouseClick } from "../assets/audio";
 
 export default function Final() {
   const navigate = useNavigate();
 
+  const { brand } = useParams();
+
+  const audioRef = useRef(null);
   const videoRef = useRef(null);
 
   const [videoToPlay, setVideoToPlay] = useState(null);
 
   const playVideo = (fileName) => {
+    audioRef.current.play();
     setTimeout(() => {
       setVideoToPlay(fileName);
     }, 500);
@@ -18,8 +24,9 @@ export default function Final() {
   const goTo = (url = -1) => navigate(url);
 
   const backButton = () => {
+    audioRef.current.play();
     setTimeout(() => {
-      videoToPlay ? setVideoToPlay(null) : goTo();
+      videoToPlay !== null ? setVideoToPlay(null) : goTo();
     }, 500);
   };
 
@@ -28,8 +35,8 @@ export default function Final() {
   }, [videoToPlay]);
 
   useEffect(() => {
-    document.getElementById("body").className = "home page3";
-  }, []);
+    document.getElementById("body").className = `home page3 ${brand}`;
+  }, [brand]);
 
   return (
     <div
@@ -37,7 +44,8 @@ export default function Final() {
         position: "relative",
       }}
     >
-      {!!videoToPlay && (
+      <audio id="audio" ref={audioRef} src={mouseClick} />
+      {videoToPlay !== null && (
         <video
           ref={videoRef}
           style={{
@@ -48,10 +56,11 @@ export default function Final() {
             top: 0,
             objectFit: "cover",
           }}
-          controls
+          autoPlay={true}
+          controls={false}
         >
           <source
-            src={`${process.env.PUBLIC_URL}/videos/${1.1}.mp4`}
+            src={`${process.env.PUBLIC_URL}/videos/${brand}/${videoToPlay}.mp4`}
             type="video/mp4"
           />
         </video>
@@ -66,35 +75,34 @@ export default function Final() {
 
       <div className="container">
         <div className="servicesSec">
-          <div className="servicesItems">
-            <div
-              className="btn"
-              onClick={() => playVideo("1.1")}
-              style={{ cursor: "pointer" }}
-            >
-              <img src={`${process.env.PUBLIC_URL}/images/item-1.png`} alt="" />
+          {videoButtonsFixture[brand].map((txt, key) => (
+            <div className="servicesItems" key={key}>
+              <div
+                className="btn"
+                onClick={() => playVideo(key)}
+                key={key}
+                style={{ cursor: "pointer" }}
+              >
+                <img
+                  src={`${process.env.PUBLIC_URL}/images/${brand}/item-${
+                    key + 1
+                  }.png`}
+                  alt=""
+                />
+              </div>
+              <h4>{txt}</h4>
             </div>
-            <h4>Koei Techmo </h4>
-          </div>
-          <div className="servicesItems">
-            <div>
-              <img src={`${process.env.PUBLIC_URL}/images/item-2.png`} alt="" />
-            </div>
-            <h4>Shanghai Enjoy Information Technology</h4>
-          </div>
-          <div className="servicesItems">
-            <div>
-              <img src={`${process.env.PUBLIC_URL}/images/item-3.png`} alt="" />
-            </div>
-            <h4>MetaJoy</h4>
-          </div>
+          ))}
         </div>
       </div>
       <footer className="footer">
         <button className="btn" onClick={backButton}>
-          <img src={`${process.env.PUBLIC_URL}/images/Back.png`} alt="" />
+          <img
+            src={`${process.env.PUBLIC_URL}/images/${brand}/Back.png`}
+            alt=""
+          />
         </button>
-        <HomeButton />
+        <HomeButton brand={brand} audioRef={audioRef} />
       </footer>
     </div>
   );

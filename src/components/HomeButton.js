@@ -1,10 +1,11 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function HomeButton() {
+const HomeButton = forwardRef(function SliderButtons({ brand }, ref) {
   const navigate = useNavigate();
 
   const goToHome = () => {
+    ref.current.play();
     setTimeout(() => {
       navigate("/");
     }, 500);
@@ -12,7 +13,12 @@ export default function HomeButton() {
 
   return (
     <button className="btn" onClick={goToHome}>
-      <img src={`${process.env.PUBLIC_URL}/images/home.png`} alt="" />
+      <img
+        src={`${process.env.PUBLIC_URL}/images/${brand || "aso"}/Home.png`}
+        alt=""
+      />
     </button>
   );
-}
+});
+
+export default HomeButton;
