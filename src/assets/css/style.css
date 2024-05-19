@@ -1,27 +1,31 @@
 @font-face {
   font-family: "Google Sans Display";
-  src: url("../fonts/GoogleSansDisplay-Bold.woff2") format("woff2"), url("../fonts/GoogleSansDisplay-Bold.woff") format("woff");
+  src: url("../fonts/GoogleSansDisplay-Bold.woff2") format("woff2"),
+    url("../fonts/GoogleSansDisplay-Bold.woff") format("woff");
   font-weight: bold;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Google Sans";
-  src: url("../fonts/GoogleSans-Bold.woff2") format("woff2"), url("../fonts/GoogleSans-Bold.woff") format("woff");
+  src: url("../fonts/GoogleSans-Bold.woff2") format("woff2"),
+    url("../fonts/GoogleSans-Bold.woff") format("woff");
   font-weight: bold;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Google Sans";
-  src: url("../fonts/GoogleSans-Medium.woff2") format("woff2"), url("../fonts/GoogleSans-Medium.woff") format("woff");
+  src: url("../fonts/GoogleSans-Medium.woff2") format("woff2"),
+    url("../fonts/GoogleSans-Medium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Google Sans";
-  src: url("../fonts/GoogleSans-Regular.woff2") format("woff2"), url("../fonts/GoogleSans-Regular.woff") format("woff");
+  src: url("../fonts/GoogleSans-Regular.woff2") format("woff2"),
+    url("../fonts/GoogleSans-Regular.woff") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -30,7 +34,7 @@ body {
   padding: 0px;
   font-family: "Google Sans";
   margin: 0px;
-  overflow-x: hidden;
+  overflow: hidden;
   min-height: 100%;
   position: relative;
 }
@@ -121,7 +125,9 @@ p {
   background: url(../images/hypergrow-bg.png) no-repeat;
 }
 
-.btn:active, .btn:hover, .btn:focus {
+.btn:active,
+.btn:hover,
+.btn:focus {
   animation: bounce 0.3s;
   box-shadow: none;
 }
@@ -158,6 +164,7 @@ p {
   align-items: center;
   justify-content: space-between;
   margin-top: 10vh;
+  min-height: 60vh;
 }
 @media (max-width: 767px) {
   .servicesSec {
@@ -192,4 +199,4 @@ p {
 }
 .footer .btn {
   outline: none;
-}/*# sourceMappingURL=style.css.map */
+} /*# sourceMappingURL=style.css.map */

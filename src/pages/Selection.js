@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import AOS from "aos";
 import HomeButton from "../components/HomeButton";
 import { selectionButtonsFixture } from "../utilities/fixtures";
 import { mouseClick } from "../assets/audio";
@@ -26,12 +27,17 @@ export default function Selection() {
 
   useEffect(() => {
     document.getElementById("body").className = "home page2";
+    AOS.init();
   }, []);
 
   return (
     <div>
       <audio id="audio" ref={audioRef} src={mouseClick} />
-      <div className="text-center pt-5">
+      <div
+        className="text-center pt-5"
+        // data-aos={"fade-down"}
+        // data-aos-delay={400}
+      >
         <img
           src={`${process.env.PUBLIC_URL}/images/connect-with-google.png`}
           alt=""
@@ -39,11 +45,19 @@ export default function Selection() {
         />
       </div>
 
-      <div className="container">
+      <div className="container" style={{ overflow: "hidden" }}>
         <div className="servicesSec">
           {selectionButtonsFixture.map(
-            ({ image1, image2, text: { brand, color, txt } }, key) => (
-              <div className="servicesItems" key={key}>
+            (
+              { image1, image2, moveTo, delay, text: { brand, color, txt } },
+              key
+            ) => (
+              <div
+                className="servicesItems"
+                key={key}
+                data-aos={moveTo}
+                data-aos-delay={delay}
+              >
                 <div
                   className="btn"
                   onClick={() => goToNext(key, brand.toLocaleLowerCase())}

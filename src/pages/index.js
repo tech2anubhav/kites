@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { mouseClick } from "../assets/audio";
+import AOS from "aos";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -15,6 +16,7 @@ export default function Home() {
 
   useEffect(() => {
     document.getElementById("body").className = "home";
+    AOS.init();
   }, []);
 
   return (
@@ -25,7 +27,7 @@ export default function Home() {
         ref={audioRef}
         src={mouseClick}
       />
-      <div className="text-center">
+      <div className="text-center" data-aos={"fade-down"} data-aos-delay={400}>
         <img
           src={`${process.env.PUBLIC_URL}/images/connect-with-google.png`}
           alt=""
@@ -33,7 +35,12 @@ export default function Home() {
         />
       </div>
       <div className="text-center mt-4">
-        <div className="btn" onClick={goToNext}>
+        <div
+          className="btn"
+          onClick={goToNext}
+          data-aos={"fade-up"}
+          data-aos-delay={800}
+        >
           <img src={`${process.env.PUBLIC_URL}/images/start-btn.png`} alt="" />
         </div>
       </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import AOS from "aos";
 import HomeButton from "../components/HomeButton";
 import { videoButtonsFixture } from "../utilities/fixtures";
 import { mouseClick } from "../assets/audio";
@@ -36,6 +37,7 @@ export default function Final() {
 
   useEffect(() => {
     document.getElementById("body").className = `home page3 ${brand}`;
+    AOS.init();
   }, [brand]);
 
   return (
@@ -58,6 +60,7 @@ export default function Final() {
           }}
           autoPlay={true}
           controls={false}
+          onEnded={() => setVideoToPlay(null)}
         >
           <source
             src={`${process.env.PUBLIC_URL}/videos/${brand}/${videoToPlay}.mp4`}
@@ -65,7 +68,11 @@ export default function Final() {
           />
         </video>
       )}
-      <div className="text-center pt-5">
+      <div
+        className="text-center pt-5"
+        // data-aos={"fade-down"}
+        // data-aos-delay={400}
+      >
         <img
           src={`${process.env.PUBLIC_URL}/images/connect-with-google.png`}
           alt=""
@@ -74,26 +81,33 @@ export default function Final() {
       </div>
 
       <div className="container">
-        <div className="servicesSec">
-          {videoButtonsFixture[brand].map((txt, key) => (
-            <div className="servicesItems" key={key}>
+        {videoToPlay === null && (
+          <div className="servicesSec">
+            {videoButtonsFixture[brand].map(({ txt, delay, moveTo }, key) => (
               <div
-                className="btn"
-                onClick={() => playVideo(key)}
+                className="servicesItems"
                 key={key}
-                style={{ cursor: "pointer" }}
+                data-aos={moveTo}
+                data-aos-delay={delay}
               >
-                <img
-                  src={`${process.env.PUBLIC_URL}/images/${brand}/item-${
-                    key + 1
-                  }.png`}
-                  alt=""
-                />
+                <div
+                  className="btn"
+                  onClick={() => playVideo(key)}
+                  key={key}
+                  style={{ cursor: "pointer" }}
+                >
+                  <img
+                    src={`${process.env.PUBLIC_URL}/images/${brand}/item-${
+                      key + 1
+                    }.png`}
+                    alt=""
+                  />
+                </div>
+                <h4>{txt}</h4>
               </div>
-              <h4>{txt}</h4>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
       <footer className="footer">
         <button className="btn" onClick={backButton}>
@@ -102,7 +116,7 @@ export default function Final() {
             alt=""
           />
         </button>
-        <HomeButton brand={brand} audioRef={audioRef} />
+        <HomeButton brand={brand} ref={audioRef} />
       </footer>
     </div>
   );
